@@ -15,6 +15,15 @@ def test_health() -> None:
     assert response.json()["status"] == "ok"
 
 
+def test_ui_serves_homepage() -> None:
+    client = TestClient(app)
+
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert "Citation RAG" in response.text
+
+
 def test_ingest_and_query_api(tmp_path: Path, monkeypatch, sample_pdf: bytes) -> None:
     monkeypatch.setattr(settings, "data_dir", tmp_path)
     settings.__dict__.pop("index_path", None)
